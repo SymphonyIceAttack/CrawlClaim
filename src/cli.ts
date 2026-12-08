@@ -133,7 +133,7 @@ export async function main(argv: string[]): Promise<void> {
   }
 
   if (opts.version) {
-    console.log('crawlclaim 0.1.0');
+    console.log('crawlclaim 0.1.1');
     return;
   }
 
