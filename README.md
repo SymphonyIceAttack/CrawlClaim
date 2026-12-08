@@ -1,85 +1,91 @@
+<p align="center">
+  <img src="./assets/logo-banner.svg" alt="CrawlClaim — robots.txt claim vs. raw HTTP reality" width="760" />
+</p>
+
+<p align="center">
+  <strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a>
+</p>
+
 # CrawlClaim
 
-输入一个域名，对照 `robots.txt` 对各 AI 爬虫的声明，和用该 UA 实际请求时拿到的原始 HTML 结果，输出终端 Markdown 表和一张可直接发 X 的对照卡。
+Enter a domain to compare what its `robots.txt` declares for AI crawlers against what the server actually returns when requested with each User-Agent. Outputs a terminal Markdown table, optional JSON, and a shareable comparison card PNG for X.
 
-> **重要说明（必读）**
-> **模拟 UA ≠ 真实爬虫。** 本工具所有结果一律仅代表「**用该 UA 请求时**」目标站点返回的原始 HTML 响应（不执行 JS、不伪造真实爬虫 IP / 指纹）。
-> **不打 0–100 分，不做「能不能被 AI 学到」的营销话术。** 只陈述声明（`robots.txt`）与实测（HTTP 原始响应）之间的事实对照。
+> **Important Note**
+> **Simulated UA ≠ real crawler.** Every result only describes the raw HTML response returned **when requested with that User-Agent** (no JavaScript execution, no real crawler IP or fingerprint spoofing).
+> **No 0–100 scores. No "can AI learn from your site" marketing claims.** Strictly a factual side-by-side of declared `robots.txt` policy versus observed HTTP responses.
 
 ---
 
-## 快速开始
+## Quick Start
 
 ```bash
 npx crawlclaim example.com
 ```
 
-多路径 + 自定义输出图片和底注判断：
+Test multiple paths with a custom output image and footer verdict:
 
 ```bash
-crawlclaim vovv.ai --paths /,/pricing --out card.png --verdict "robots 写 Allow，但用这 5 个 UA 请求原始 HTML 全是空壳"
+crawlclaim vovv.ai --paths /,/pricing --out card.png --verdict "robots.txt says Allow, but raw HTML is a shell for all 5 UAs"
 ```
 
-同时导出 JSON（方便脚本化周报）：
+Export JSON for scripted weekly digests:
 
 ```bash
 crawlclaim example.com --json-out report.json
-# 或直接输出 JSON 到 stdout
+# Or print JSON directly to stdout
 crawlclaim example.com --json --no-out
 ```
 
-## 默认测试的 5 个 UA
+## Default User-Agents (5)
 
-| 名称 | 说明 |
+| Name | Description |
 | :--- | :--- |
-| `Browser` | Chrome 桌面端 UA（作为原始 HTML 基线，`robots` 列记为 `—`） |
+| `Browser` | Desktop Chrome UA (raw HTML baseline; `robots` column shown as `—`) |
 | `Googlebot` | `Googlebot/2.1` |
 | `GPTBot` | `GPTBot/1.2` |
 | `ClaudeBot` | `ClaudeBot/1.0` |
 | `Bytespider` | `Bytespider` |
 
-可通过 `--uas Browser,GPTBot,PerplexityBot` 覆盖默认列表。
+Override the default list anytime with `--uas Browser,GPTBot,PerplexityBot`.
 
-## 字段说明
+## Fields Recorded (per UA × path)
 
-对每个 `UA × path` 记录以下字段：
+- **`robots`**: Parsed from the target host's `/robots.txt` using RFC 9309 longest-match rules:
+  - `Allow` / `Disallow`: Explicit matching rule group for that crawler
+  - `Allow (*)` / `Disallow (*)`: Crawler not explicitly listed; inherited from `User-agent: *`
+  - `未提及`: No `robots.txt` (404 / HTML fallback page), or neither the crawler nor `*` is mentioned
+  - `—`: `Browser` baseline (not governed by `robots.txt`)
+- **`status`**: HTTP status code, or `TIMEOUT` / `REDIRECT_LIMIT` / `ERR`
+- **`bytes`**: Response body size in bytes
+- **`readable`**: Visible character count after stripping `<head>`, `<script>`, `<style>`, `<noscript>`, `<template>`, `<svg>`, HTML comments, and tags
+- **`note`**: Short factual annotation
+  - `shell`: `status === 200` and `readable < 200`
+  - `blocked`: `robots` allows (or doesn't mention), yet the request returns `401 / 403 / 429 / 451`
+  - `timeout` / `redirect-limit` / `err:...`: Network or redirect failure
 
-- **`robots`**：从该 host 的 `/robots.txt` 按 RFC 9309 最具体规则解析出的声明：
-  - `Allow` / `Disallow`：明确匹配到该 UA 规则组
-  - `Allow (*)` / `Disallow (*)`：未单独提及该 UA，继承自 `User-agent: *`
-  - `未提及`：无 `robots.txt`（或 404/HTML 回退页），或未提及该 UA 且无 `*` 规则
-  - `—`：`Browser` 基线不适用 `robots.txt`
-- **`status`**：HTTP 状态码，超时标 `TIMEOUT`，过多跳转标 `REDIRECT_LIMIT`，连接失败标 `ERR`
-- **`bytes`**：响应体字节大小
-- **`readable`**：去掉 `<head>`、`<script>`、`<style>`、`<noscript>`、`<template>`、`<svg>`、注释及 HTML 标签后的可见文本字符数
-- **`note`**：客观短注
-  - `shell`：`status === 200` 且 `readable < 200`（疑似空壳原始 HTML）
-  - `blocked`：`robots` 允许或未提及，但用该 UA 请求时返回 `401 / 403 / 429 / 451`
-  - `timeout` / `redirect-limit` / `err:...`：网络异常
-
-## CLI 参数
+## CLI Options
 
 ```text
 Usage:
   crawlclaim <domain> [options]
 
 Options:
-  --paths <list>         逗号分隔的路径列表（默认: /）
-  --out <file>           输出 PNG 路径（默认: crawlclaim-<domain>.png）
-  --no-out               跳过生成 PNG，仅输出终端表格
-  --verdict <text>       底部 "ice:" 后的判断文案（不传则留空行）
-  --author <name>        底部前缀名（默认: ice）
-  --theme <dark|light>   卡片配色主题（默认: dark）
-  --json                 向 stdout 输出 JSON（替代 Markdown 表格）
-  --json-out <file>      将完整 JSON 结果写入指定文件
-  --uas <list>           自定义 UA 列表
-  --timeout <ms>         单次请求超时毫秒数（默认: 10000）
-  --max-redirects <n>    最大跳转次数（默认: 5）
-  -h, --help             显示帮助
-  -v, --version          显示版本
+  --paths <list>         Comma-separated paths to test (default: /)
+  --out <file>           Output PNG path (default: crawlclaim-<domain>.png)
+  --no-out               Skip PNG generation (terminal output only)
+  --verdict <text>       Footer note after "ice:" on the card and terminal output (blank if omitted)
+  --author <name>        Footer label prefix (default: ice)
+  --theme <dark|light>   Card theme (default: dark)
+  --json                 Print JSON to stdout instead of Markdown table
+  --json-out <file>      Write full JSON report to a file
+  --uas <list>           Override UA list
+  --timeout <ms>         Per-request timeout in ms (default: 10000)
+  --max-redirects <n>    Max HTTP redirects to follow (default: 5)
+  -h, --help             Show help
+  -v, --version          Show version
 ```
 
-## 示例输出
+## Example Output
 
 ```markdown
 ### CrawlClaim · vovv.ai
@@ -93,31 +99,31 @@ Options:
 | ClaudeBot | Allow | 200 | 10.7 KB | 7 | `shell` |
 | Bytespider | Allow | 200 | 10.7 KB | 7 | `shell` |
 
-ice: robots 写 Allow，但用这 5 个 UA 请求原始 HTML 全是空壳
+ice: robots.txt says Allow, but raw HTML is a shell for all 5 UAs
 ```
 
-同时生成 `crawlclaim-vovv.ai.png`（2x 高清暗色对照卡）。
+Also outputs `crawlclaim-vovv.ai.png` (2x high-DPI dark comparison card ready for X).
 
-## 刻意不做（v0）
+## Explicit Non-Goals (v0)
 
-- 整站爬取
-- WAF / 指纹识别库
-- 历史监控 / 定时追踪
-- 登录态 / Cookie
-- JS 渲染（只看原始 HTML）
-- SaaS / 账号系统 / 自动发帖
+- Full-site crawling
+- WAF / bot-fingerprint databases
+- Historical monitoring / scheduling
+- Authenticated / cookie sessions
+- JavaScript rendering (raw HTML only)
+- SaaS, user accounts, or auto-posting
 
-## 本地开发
+## Local Development
 
-技术栈：TypeScript（strict） + Vite 8（构建 `dist/cli.js` 与 `dist/index.js`） + Vitest。
+Stack: TypeScript (`strict`) + Vite 8 (builds `dist/cli.js` and `dist/index.js`) + Vitest.
 
 ```bash
 npm install
-npm run typecheck          # TypeScript 类型检查
-npm test                   # 运行 Vitest 单元测试
-npm run dev -- vovv.ai     # tsx 直接运行 TypeScript 源码
-npm run build              # Vite 打包 + 生成 .d.ts 声明文件
-./dist/cli.js vovv.ai      # 运行构建后的 CLI 产物
+npm run typecheck          # TypeScript type checking
+npm test                   # Run Vitest unit tests
+npm run dev -- vovv.ai     # Run TypeScript source directly via tsx
+npm run build              # Vite bundle + emit .d.ts declarations
+./dist/cli.js vovv.ai      # Run built CLI artifact
 ```
 
 ## License

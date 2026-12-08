@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="220" viewBox="0 0 880 220" fill="none">
+  <defs>
+    <linearGradient id="bannerBg" x1="0" y1="0" x2="880" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10141C" />
+      <stop offset="100%" stop-color="#090B0E" />
+    </linearGradient>
+    <linearGradient id="iconBg" x1="48" y1="36" x2="196" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171D28" />
+      <stop offset="100%" stop-color="#0B0E14" />
+    </linearGradient>
+    <linearGradient id="claimGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="shellGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F43F5E" />
+    </linearGradient>
+    <radialGradient id="ambientGlow" cx="18%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.10" />
+      <stop offset="60%" stop-color="#F43F5E" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#090B0E" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Banner Card -->
+  <rect x="2" y="2" width="876" height="216" rx="22" fill="url(#bannerBg)" stroke="#222938" stroke-width="2" />
+  <rect x="2" y="2" width="876" height="216" rx="22" fill="url(#ambientGlow)" />
+
+  <!-- Embedded Icon Mark (scaled to 140x140 at x=48, y=40) -->
+  <g transform="translate(48, 40) scale(0.2734375)">
+    <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#iconBg)" stroke="#2A3344" stroke-width="6" />
+    <path
+      d="M 349.7 152 A 140 140 0 1 0 349.7 360"
+      stroke="#F3F5F8"
+      stroke-width="42"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <rect x="196" y="198" width="54" height="116" rx="14" fill="url(#claimGrad)" />
+    <rect
+      x="283"
+      y="203"
+      width="44"
+      height="106"
+      rx="10"
+      fill="#F43F5E"
+      fill-opacity="0.09"
+      stroke="url(#shellGrad)"
+      stroke-width="10"
+      stroke-linecap="round"
+      stroke-dasharray="16 14"
+    />
+  </g>
+
+  <!-- Wordmark -->
+  <text
+    x="224"
+    y="108"
+    font-family="'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif"
+    font-size="56"
+    font-weight="700"
+    letter-spacing="-1.6"
+    fill="#F8FAFC"
+  >Crawl<tspan fill="#94A3B8" font-weight="600">Claim</tspan></text>
+
+  <!-- Subtitle -->
+  <text
+    x="226"
+    y="148"
+    font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace"
+    font-size="18"
+    fill="#9AA4B2"
+  >robots.txt claim  vs.  raw HTTP reality</text>
+
+  <!-- Right-side compact status pills matching the CLI card aesthetic -->
+  <rect x="646" y="76" width="90" height="32" rx="8" fill="#0E2920" stroke="#184938" stroke-width="1" />
+  <text
+    x="691"
+    y="97"
+    text-anchor="middle"
+    font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace"
+    font-size="14"
+    font-weight="600"
+    fill="#34D399"
+  >Allow</text>
+
+  <text
+    x="751"
+    y="97"
+    text-anchor="middle"
+    font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace"
+    font-size="15"
+    fill="#636E7E"
+  >→</text>
+
+  <rect x="766" y="76" width="76" height="32" rx="8" fill="#2C2111" stroke="#4D3719" stroke-width="1" />
+  <text
+    x="804"
+    y="97"
+    text-anchor="middle"
+    font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace"
+    font-size="14"
+    font-weight="600"
+    fill="#FBBF24"
+  >shell</text>
+
+  <text
+    x="842"
+    y="148"
+    text-anchor="end"
+    font-family="'JetBrains Mono', 'SF Mono', 'Menlo', monospace"
+    font-size="14"
+    fill="#636E7E"
+  >npx crawlclaim</text>
+</svg>

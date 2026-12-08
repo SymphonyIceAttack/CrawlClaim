@@ -3,4 +3,5 @@ dist/
 crawlclaim-*.png
 crawlclaim-*.json
 *.png
+!assets/logo.png
 .DS_Store
