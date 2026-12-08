@@ -4,7 +4,7 @@
   "description": "Compare what a site's robots.txt declares for AI crawlers against what it actually returns when requested with those User-Agents.",
   "type": "module",
   "bin": {
-    "crawlclaim": "./dist/cli.js"
+    "crawlclaim": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -13,6 +13,14 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SymphonyIceAttack/CrawlClaim.git"
+  },
+  "homepage": "https://github.com/SymphonyIceAttack/CrawlClaim#readme",
+  "bugs": {
+    "url": "https://github.com/SymphonyIceAttack/CrawlClaim/issues"
   },
   "files": [
     "dist",
@@ -38,7 +46,11 @@
     "seo",
     "cli"
   ],
+  "author": "SymphonyIceAttack",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=18.0.0"
   },

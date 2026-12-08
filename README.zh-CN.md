@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="./assets/logo-banner.svg" alt="CrawlClaim — robots.txt 声明 vs. 原始 HTTP 实测" width="760" />
+  <img src="https://raw.githubusercontent.com/SymphonyIceAttack/CrawlClaim/main/assets/logo-banner.svg" alt="CrawlClaim — robots.txt 声明 vs. 原始 HTTP 实测" width="760" />
 </p>
 
 <p align="center">
-  <a href="./README.md">English</a> | <strong>简体中文</strong>
+  <a href="https://github.com/SymphonyIceAttack/CrawlClaim/blob/main/README.md">English</a> | <strong>简体中文</strong>
 </p>
 
 # CrawlClaim
