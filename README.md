@@ -6,6 +6,12 @@
   <strong>English</strong> | <a href="https://github.com/SymphonyIceAttack/CrawlClaim/blob/main/README.zh-CN.md">简体中文</a>
 </p>
 
+<p align="center">
+  <a href="https://www.npmjs.com/package/crawlclaim"><img src="https://img.shields.io/npm/v/crawlclaim?color=34D399&label=npm" alt="npm version" /></a>
+  <a href="https://github.com/SymphonyIceAttack/CrawlClaim/actions/workflows/ci.yml"><img src="https://github.com/SymphonyIceAttack/CrawlClaim/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
+</p>
+
 # CrawlClaim
 
 Enter a domain to compare what its `robots.txt` declares for AI crawlers against what the server actually returns when requested with each User-Agent. Outputs a terminal Markdown table, optional JSON, and a shareable comparison card PNG for X.
@@ -16,24 +22,35 @@ Enter a domain to compare what its `robots.txt` declares for AI crawlers against
 
 ---
 
-## Quick Start
+## Quick Start (via `npx`, no install needed)
+
+Requires Node.js >= 18. Run directly with `npx`:
 
 ```bash
 npx crawlclaim example.com
+# Or always pull the latest release
+npx crawlclaim@latest example.com
 ```
 
 Test multiple paths with a custom output image and footer verdict:
 
 ```bash
-crawlclaim vovv.ai --paths /,/pricing --out card.png --verdict "robots.txt says Allow, but raw HTML is a shell for all 5 UAs"
+npx crawlclaim vovv.ai --paths /,/pricing --out card.png --verdict "robots.txt says Allow, but raw HTML is a shell for all 5 UAs"
 ```
 
 Export JSON for scripted weekly digests:
 
 ```bash
-crawlclaim example.com --json-out report.json
+npx crawlclaim example.com --json-out report.json
 # Or print JSON directly to stdout
-crawlclaim example.com --json --no-out
+npx crawlclaim example.com --json --no-out
+```
+
+Optional global install (to use `crawlclaim` without `npx`):
+
+```bash
+npm install -g crawlclaim
+crawlclaim example.com
 ```
 
 ## Default User-Agents (5)
@@ -67,7 +84,8 @@ Override the default list anytime with `--uas Browser,GPTBot,PerplexityBot`.
 
 ```text
 Usage:
-  crawlclaim <domain> [options]
+  npx crawlclaim <domain> [options]
+  crawlclaim <domain> [options]   # if installed globally
 
 Options:
   --paths <list>         Comma-separated paths to test (default: /)

@@ -6,6 +6,12 @@
   <a href="https://github.com/SymphonyIceAttack/CrawlClaim/blob/main/README.md">English</a> | <strong>简体中文</strong>
 </p>
 
+<p align="center">
+  <a href="https://www.npmjs.com/package/crawlclaim"><img src="https://img.shields.io/npm/v/crawlclaim?color=34D399&label=npm" alt="npm version" /></a>
+  <a href="https://github.com/SymphonyIceAttack/CrawlClaim/actions/workflows/ci.yml"><img src="https://github.com/SymphonyIceAttack/CrawlClaim/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
+</p>
+
 # CrawlClaim
 
 输入一个域名，对照 `robots.txt` 对各 AI 爬虫的声明，和用该 UA 实际请求时拿到的原始 HTML 结果，输出终端 Markdown 表、可选 JSON，以及一张可直接发 X 的对照卡 PNG。
@@ -16,24 +22,35 @@
 
 ---
 
-## 快速开始
+## 快速开始（`npx` 免安装直接运行）
+
+需要 Node.js >= 18，无需安装即可直接用 `npx` 调用：
 
 ```bash
 npx crawlclaim example.com
+# 或强制使用最新版本
+npx crawlclaim@latest example.com
 ```
 
 多路径 + 自定义输出图片和底注判断：
 
 ```bash
-crawlclaim vovv.ai --paths /,/pricing --out card.png --verdict "robots 写 Allow，但用这 5 个 UA 请求原始 HTML 全是空壳"
+npx crawlclaim vovv.ai --paths /,/pricing --out card.png --verdict "robots 写 Allow，但用这 5 个 UA 请求原始 HTML 全是空壳"
 ```
 
 同时导出 JSON（方便脚本化周报）：
 
 ```bash
-crawlclaim example.com --json-out report.json
+npx crawlclaim example.com --json-out report.json
 # 或直接输出 JSON 到 stdout
-crawlclaim example.com --json --no-out
+npx crawlclaim example.com --json --no-out
+```
+
+如果需要频繁使用，也可以全局安装后直接运行 `crawlclaim`：
+
+```bash
+npm install -g crawlclaim
+crawlclaim example.com
 ```
 
 ## 默认测试的 5 个 UA
@@ -69,7 +86,8 @@ crawlclaim example.com --json --no-out
 
 ```text
 Usage:
-  crawlclaim <domain> [options]
+  npx crawlclaim <domain> [options]
+  crawlclaim <domain> [options]   # 全局安装后可省略 npx
 
 Options:
   --paths <list>         逗号分隔的路径列表（默认: /）
