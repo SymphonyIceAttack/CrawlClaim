@@ -54,16 +54,16 @@ describe('robots.txt parser and evaluator', () => {
     expect(evaluateRobots(data, 'Bytespider', '/secret').verdict).toBe('Allow');
   });
 
-  it('returns 未提及 when neither agent nor wildcard exists or robots.txt is missing', () => {
+  it('returns unlisted when neither agent nor wildcard exists or robots.txt is missing', () => {
     const parsed = parseRobotsTxt(`
       User-agent: Googlebot
       Allow: /
     `);
     const data = { available: true, parsed };
-    expect(evaluateRobots(data, 'GPTBot', '/').display).toBe('未提及');
+    expect(evaluateRobots(data, 'GPTBot', '/').display).toBe('unlisted');
 
     const missing = { available: false, parsed: null };
-    expect(evaluateRobots(missing, 'GPTBot', '/').display).toBe('未提及');
+    expect(evaluateRobots(missing, 'GPTBot', '/').display).toBe('unlisted');
   });
 
   it('returns — for browser baseline', () => {

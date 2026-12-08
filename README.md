@@ -70,7 +70,7 @@ Override the default list anytime with `--uas Browser,GPTBot,PerplexityBot`.
 - **`robots`**: Parsed from the target host's `/robots.txt` using RFC 9309 longest-match rules:
   - `Allow` / `Disallow`: Explicit matching rule group for that crawler
   - `Allow (*)` / `Disallow (*)`: Crawler not explicitly listed; inherited from `User-agent: *`
-  - `未提及`: No `robots.txt` (404 / HTML fallback page), or neither the crawler nor `*` is mentioned
+  - `unlisted`: No `robots.txt` (404 / HTML fallback page), or neither the crawler nor `*` is mentioned
   - `—`: `Browser` baseline (not governed by `robots.txt`)
 - **`status`**: HTTP status code, or `TIMEOUT` / `REDIRECT_LIMIT` / `ERR`
 - **`bytes`**: Response body size in bytes
@@ -107,7 +107,7 @@ Options:
 
 ```markdown
 ### CrawlClaim · vovv.ai
-> robots.txt: `200` · paths: `/` · 模拟 UA ≠ 真实爬虫（以下为用该 UA 请求时的原始 HTML 结果）
+> robots.txt: `200` · paths: `/` · Simulated UA ≠ real crawler (raw HTML response per UA)
 
 | UA | robots | status | bytes | readable | note |
 | :--- | :--- | ---: | ---: | ---: | :--- |
@@ -117,10 +117,14 @@ Options:
 | ClaudeBot | Allow | 200 | 10.7 KB | 7 | `shell` |
 | Bytespider | Allow | 200 | 10.7 KB | 7 | `shell` |
 
-ice: robots.txt says Allow, but raw HTML is a shell for all 5 UAs
+ice: robots.txt declares Allow for all 4 bots, but raw HTML returns a 7-char shell across all 5 UAs.
 ```
 
-Also outputs `crawlclaim-vovv.ai.png` (2x high-DPI dark comparison card ready for X).
+Generated comparison card (`crawlclaim-vovv.ai.png`, 2x high-DPI, supports `--theme dark|light`):
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SymphonyIceAttack/CrawlClaim/main/assets/example-vovv.ai.png" alt="CrawlClaim comparison card for vovv.ai" width="760" />
+</p>
 
 ## Explicit Non-Goals (v0)
 

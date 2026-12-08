@@ -86,7 +86,7 @@ export async function runCrawlClaim(
 
   return {
     tool: 'crawlclaim',
-    version: '0.1.1',
+    version: '0.1.2',
     domain,
     origin,
     paths,

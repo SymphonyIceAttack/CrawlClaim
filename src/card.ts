@@ -8,112 +8,55 @@ import type {
 } from './types.js';
 
 interface ThemePalette {
-  canvasBg: string;
-  cardBg: string;
-  cardBorder: string;
-  divider: string;
-  pathBarBg: string;
-  textPrimary: string;
-  textSecondary: string;
-  textMuted: string;
-  brandAccent: string;
-  allowText: string;
-  allowBg: string;
-  disallowText: string;
-  disallowBg: string;
-  unmentionedText: string;
-  unmentionedBg: string;
-  statusOk: string;
-  statusBad: string;
-  statusWarn: string;
-  rowAlertBg: string;
-  rowAlertAccent: string;
-  rowWarnBg: string;
-  rowWarnAccent: string;
-  pillShellBg: string;
-  pillShellText: string;
-  pillBlockedBg: string;
-  pillBlockedText: string;
-  pillMutedBg: string;
-  pillMutedText: string;
-  verdictBg: string;
-  verdictLabel: string;
-  verdictLine: string;
+  bg: string;
+  ruleStrong: string;
+  rule: string;
+  pathBand: string;
+  ink: string;
+  inkSecondary: string;
+  inkMuted: string;
+  inkFaint: string;
+  allow: string;
+  disallow: string;
+  signal: string;
+  signalWarn: string;
 }
 
 const THEMES: Record<CardTheme, ThemePalette> = {
   dark: {
-    canvasBg: '#090B0E',
-    cardBg: '#11141A',
-    cardBorder: '#232936',
-    divider: '#1E2430',
-    pathBarBg: '#161B24',
-    textPrimary: '#F3F5F8',
-    textSecondary: '#9AA4B2',
-    textMuted: '#636E7E',
-    brandAccent: '#E2E8F0',
-    allowText: '#34D399',
-    allowBg: '#0E2920',
-    disallowText: '#F87171',
-    disallowBg: '#2C1519',
-    unmentionedText: '#94A3B8',
-    unmentionedBg: '#1C222D',
-    statusOk: '#E2E8F0',
-    statusBad: '#FB7185',
-    statusWarn: '#FBBF24',
-    rowAlertBg: '#1F1519',
-    rowAlertAccent: '#F43F5E',
-    rowWarnBg: '#1E1A12',
-    rowWarnAccent: '#F59E0B',
-    pillShellBg: '#2C2111',
-    pillShellText: '#FBBF24',
-    pillBlockedBg: '#2E141B',
-    pillBlockedText: '#FB7185',
-    pillMutedBg: '#1C222D',
-    pillMutedText: '#9AA4B2',
-    verdictBg: '#0D1015',
-    verdictLabel: '#F3F5F8',
-    verdictLine: '#2A3242',
+    bg: '#0C0C0C',
+    ruleStrong: '#2E2E2E',
+    rule: '#1D1D1D',
+    pathBand: '#121212',
+    ink: '#EDEDED',
+    inkSecondary: '#A1A1A1',
+    inkMuted: '#6E6E6E',
+    inkFaint: '#4A4A4A',
+    allow: '#5CE0A8',
+    disallow: '#F06A6A',
+    signal: '#FF6B4A',
+    signalWarn: '#EAB308',
   },
   light: {
-    canvasBg: '#F4F5F7',
-    cardBg: '#FFFFFF',
-    cardBorder: '#D8DEE6',
-    divider: '#E6EAF0',
-    pathBarBg: '#F7F9FB',
-    textPrimary: '#111827',
-    textSecondary: '#4B5563',
-    textMuted: '#6B7280',
-    brandAccent: '#111827',
-    allowText: '#047857',
-    allowBg: '#ECFDF5',
-    disallowText: '#B91C1C',
-    disallowBg: '#FEF2F2',
-    unmentionedText: '#475569',
-    unmentionedBg: '#F1F5F9',
-    statusOk: '#111827',
-    statusBad: '#BE123C',
-    statusWarn: '#B45309',
-    rowAlertBg: '#FFF5F6',
-    rowAlertAccent: '#E11D48',
-    rowWarnBg: '#FFFBEB',
-    rowWarnAccent: '#D97706',
-    pillShellBg: '#FEF3C7',
-    pillShellText: '#B45309',
-    pillBlockedBg: '#FFE4E6',
-    pillBlockedText: '#BE123C',
-    pillMutedBg: '#F1F5F9',
-    pillMutedText: '#475569',
-    verdictBg: '#F8FAFC',
-    verdictLabel: '#111827',
-    verdictLine: '#CBD5E1',
+    bg: '#FAFAFA',
+    ruleStrong: '#171717',
+    rule: '#E5E5E5',
+    pathBand: '#F2F2F2',
+    ink: '#111111',
+    inkSecondary: '#525252',
+    inkMuted: '#737373',
+    inkFaint: '#A3A3A3',
+    allow: '#15803D',
+    disallow: '#B91C1C',
+    signal: '#DC2626',
+    signalWarn: '#B45309',
   },
 };
 
 const SANS_FONT =
-  "'PingFang SC', 'SF Pro Display', 'Inter', 'Helvetica Neue', 'Noto Sans CJK SC', 'Microsoft YaHei', Arial, sans-serif";
+  "'SF Pro Display', 'Inter', 'Helvetica Neue', 'PingFang SC', Arial, sans-serif";
 const MONO_FONT =
-  "'JetBrains Mono', 'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'PingFang SC', monospace";
+  "'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', 'PingFang SC', monospace";
 
 function esc(str: string): string {
   return str
@@ -195,10 +138,11 @@ export function buildCardSvg(
   const author = options.author ?? 'ice';
   const verdict = (options.verdict ?? '').trim();
 
+  // Edge-to-edge Swiss editorial grid (no nested rounded boxes, no glowing pills)
   const W = 1040;
-  const PAD = 32;
-  const INNER_X = PAD;
-  const INNER_W = W - PAD * 2;
+  const MX = 56;
+  const MY = 48;
+  const CONTENT_W = W - MX * 2; // 928
 
   const groups: Array<{ path: string; rows: CrawlClaimRow[] }> = report.paths.map((p) => ({
     path: p,
@@ -209,246 +153,213 @@ export function buildCardSvg(
   const dateStr = report.checkedAt.slice(0, 10);
 
   const COL = {
-    ua: INNER_X + 32,
-    robots: INNER_X + 225,
-    status: INNER_X + 470,
-    bytes: INNER_X + 615,
-    readable: INNER_X + 760,
-    note: INNER_X + 805,
+    ua: MX,
+    robots: MX + 215,
+    status: MX + 470,
+    bytes: MX + 635,
+    readable: MX + 795,
+    note: W - MX,
   };
 
-  const HEADER_H = 98;
-  const TABLE_HEAD_H = 42;
-  const PATH_BAR_H = 38;
-  const ROW_H = 54;
+  const HEADER_H = 74;
+  const TABLE_HEAD_H = 40;
+  const PATH_BAR_H = 36;
+  const ROW_H = 52;
 
-  const verdictLines = wrapText(verdict, 88, 3);
-  const VERDICT_BOX_H = verdictLines.length > 1 ? 42 + verdictLines.length * 28 : 66;
-  const FOOTER_H = VERDICT_BOX_H + 54;
+  const verdictLines = wrapText(verdict, 110, 3);
+  const VERDICT_H = verdictLines.length > 1 ? 24 + verdictLines.length * 26 : 44;
+  const FOOTER_H = VERDICT_H + 46;
 
   let bodyH = TABLE_HEAD_H;
   for (const g of groups) {
     if (multiPath) bodyH += PATH_BAR_H;
     bodyH += g.rows.length * ROW_H;
   }
-  const CARD_H = HEADER_H + bodyH + FOOTER_H;
-  const H = CARD_H + PAD * 2;
+  const H = MY * 2 + HEADER_H + bodyH + FOOTER_H;
 
   const parts: string[] = [];
 
   parts.push(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`,
   );
-  parts.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="${t.canvasBg}" />`);
-  parts.push(
-    `<rect x="${INNER_X}" y="${PAD}" width="${INNER_W}" height="${CARD_H}" rx="16" fill="${t.cardBg}" stroke="${t.cardBorder}" stroke-width="1.5" />`,
-  );
 
-  const headerY = PAD;
-  const titleText = `CrawlClaim · ${truncate(report.domain, 34)}`;
+  // Flat solid editorial background
+  parts.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="${t.bg}" />`);
+
+  // Header
+  const headerTop = MY;
   parts.push(
-    `<text x="${INNER_X + 32}" y="${headerY + 46}" font-family="${SANS_FONT}" font-size="26" font-weight="700" fill="${t.textPrimary}" letter-spacing="-0.4">${esc(titleText)}</text>`,
+    `<text x="${MX}" y="${headerTop + 26}" font-family="${SANS_FONT}" font-size="25" font-weight="600" fill="${t.ink}" letter-spacing="-0.5">CrawlClaim <tspan fill="${t.inkMuted}" font-weight="400">·</tspan> ${esc(truncate(report.domain, 34))}</text>`,
   );
 
   const firstPath = report.paths[0] ?? '/';
-  const pathLabel = multiPath
-    ? `${report.paths.length} paths`
-    : `GET ${truncate(firstPath, 40)}`;
-  const robotsLabel = `robots.txt: ${report.robotsTxt.status}`;
+  const metaRight = multiPath
+    ? `${report.paths.length} paths · robots.txt ${report.robotsTxt.status} · ${dateStr}`
+    : `GET ${truncate(firstPath, 28)} · robots.txt ${report.robotsTxt.status} · ${dateStr}`;
   parts.push(
-    `<text x="${INNER_X + 32}" y="${headerY + 75}" font-family="${MONO_FONT}" font-size="13.5" fill="${t.textSecondary}">${esc(pathLabel)}   ·   ${esc(robotsLabel)}</text>`,
+    `<text x="${W - MX}" y="${headerTop + 24}" text-anchor="end" font-family="${MONO_FONT}" font-size="13" fill="${t.inkMuted}">${esc(metaRight)}</text>`,
   );
 
+  // Subtle subtitle under title
   parts.push(
-    `<text x="${INNER_X + INNER_W - 32}" y="${headerY + 44}" text-anchor="end" font-family="${MONO_FONT}" font-size="13.5" fill="${t.textMuted}">${esc(dateStr)}</text>`,
-  );
-  parts.push(
-    `<text x="${INNER_X + INNER_W - 32}" y="${headerY + 74}" text-anchor="end" font-family="${SANS_FONT}" font-size="12.5" fill="${t.textMuted}">用该 UA 请求时的原始 HTML</text>`,
+    `<text x="${MX}" y="${headerTop + 52}" font-family="${MONO_FONT}" font-size="12.5" fill="${t.inkMuted}">robots.txt declaration vs. raw HTTP response per User-Agent</text>`,
   );
 
-  let y = headerY + HEADER_H;
+  // Crisp top table rule
+  let y = headerTop + HEADER_H;
   parts.push(
-    `<line x1="${INNER_X}" y1="${y}" x2="${INNER_X + INNER_W}" y2="${y}" stroke="${t.divider}" stroke-width="1" />`,
+    `<line x1="${MX}" y1="${y}" x2="${W - MX}" y2="${y}" stroke="${t.ruleStrong}" stroke-width="1.5" />`,
   );
 
-  const thY = y + 26;
+  // Column headers
+  const thY = y + 25;
   parts.push(
-    `<text x="${COL.ua}" y="${thY}" font-family="${MONO_FONT}" font-size="12" font-weight="600" fill="${t.textMuted}" letter-spacing="0.8">UA</text>`,
+    `<text x="${COL.ua}" y="${thY}" font-family="${MONO_FONT}" font-size="11.5" font-weight="600" fill="${t.inkMuted}" letter-spacing="0.9">UA</text>`,
   );
   parts.push(
-    `<text x="${COL.robots}" y="${thY}" font-family="${MONO_FONT}" font-size="12" font-weight="600" fill="${t.textMuted}" letter-spacing="0.8">ROBOTS</text>`,
+    `<text x="${COL.robots}" y="${thY}" font-family="${MONO_FONT}" font-size="11.5" font-weight="600" fill="${t.inkMuted}" letter-spacing="0.9">ROBOTS</text>`,
   );
   parts.push(
-    `<text x="${COL.status}" y="${thY}" text-anchor="end" font-family="${MONO_FONT}" font-size="12" font-weight="600" fill="${t.textMuted}" letter-spacing="0.8">STATUS</text>`,
+    `<text x="${COL.status}" y="${thY}" text-anchor="end" font-family="${MONO_FONT}" font-size="11.5" font-weight="600" fill="${t.inkMuted}" letter-spacing="0.9">STATUS</text>`,
   );
   parts.push(
-    `<text x="${COL.bytes}" y="${thY}" text-anchor="end" font-family="${MONO_FONT}" font-size="12" font-weight="600" fill="${t.textMuted}" letter-spacing="0.8">BYTES</text>`,
+    `<text x="${COL.bytes}" y="${thY}" text-anchor="end" font-family="${MONO_FONT}" font-size="11.5" font-weight="600" fill="${t.inkMuted}" letter-spacing="0.9">BYTES</text>`,
   );
   parts.push(
-    `<text x="${COL.readable}" y="${thY}" text-anchor="end" font-family="${MONO_FONT}" font-size="12" font-weight="600" fill="${t.textMuted}" letter-spacing="0.8">READABLE</text>`,
+    `<text x="${COL.readable}" y="${thY}" text-anchor="end" font-family="${MONO_FONT}" font-size="11.5" font-weight="600" fill="${t.inkMuted}" letter-spacing="0.9">READABLE</text>`,
   );
   parts.push(
-    `<text x="${COL.note}" y="${thY}" font-family="${MONO_FONT}" font-size="12" font-weight="600" fill="${t.textMuted}" letter-spacing="0.8">NOTE</text>`,
+    `<text x="${COL.note}" y="${thY}" text-anchor="end" font-family="${MONO_FONT}" font-size="11.5" font-weight="600" fill="${t.inkMuted}" letter-spacing="0.9">NOTE</text>`,
   );
 
   y += TABLE_HEAD_H;
   parts.push(
-    `<line x1="${INNER_X}" y1="${y}" x2="${INNER_X + INNER_W}" y2="${y}" stroke="${t.divider}" stroke-width="1" />`,
+    `<line x1="${MX}" y1="${y}" x2="${W - MX}" y2="${y}" stroke="${t.rule}" stroke-width="1" />`,
   );
 
+  // Rows
   for (const group of groups) {
     if (multiPath) {
       parts.push(
-        `<rect x="${INNER_X + 1}" y="${y}" width="${INNER_W - 2}" height="${PATH_BAR_H}" fill="${t.pathBarBg}" />`,
+        `<rect x="${MX}" y="${y}" width="${CONTENT_W}" height="${PATH_BAR_H}" fill="${t.pathBand}" />`,
       );
       parts.push(
-        `<text x="${COL.ua}" y="${y + 24}" font-family="${MONO_FONT}" font-size="13" font-weight="600" fill="${t.textSecondary}">GET ${esc(truncate(group.path, 70))}</text>`,
+        `<text x="${COL.ua + 8}" y="${y + 23}" font-family="${MONO_FONT}" font-size="12.5" font-weight="600" fill="${t.inkSecondary}">GET ${esc(truncate(group.path, 72))}</text>`,
       );
       y += PATH_BAR_H;
       parts.push(
-        `<line x1="${INNER_X}" y1="${y}" x2="${INNER_X + INNER_W}" y2="${y}" stroke="${t.divider}" stroke-width="1" />`,
+        `<line x1="${MX}" y1="${y}" x2="${W - MX}" y2="${y}" stroke="${t.rule}" stroke-width="1" />`,
       );
     }
 
     for (const row of group.rows) {
-      const rowTop = y;
-      const midY = rowTop + 33;
+      const midY = y + 32;
 
-      if (row.contradiction) {
-        parts.push(
-          `<rect x="${INNER_X + 1}" y="${rowTop}" width="${INNER_W - 2}" height="${ROW_H}" fill="${t.rowAlertBg}" />`,
-        );
-        parts.push(
-          `<rect x="${INNER_X + 1}" y="${rowTop}" width="4" height="${ROW_H}" fill="${t.rowAlertAccent}" />`,
-        );
-      } else if (row.note === 'shell') {
-        parts.push(
-          `<rect x="${INNER_X + 1}" y="${rowTop}" width="${INNER_W - 2}" height="${ROW_H}" fill="${t.rowWarnBg}" />`,
-        );
-        parts.push(
-          `<rect x="${INNER_X + 1}" y="${rowTop}" width="4" height="${ROW_H}" fill="${t.rowWarnAccent}" />`,
-        );
-      }
-
+      // UA name
       parts.push(
-        `<text x="${COL.ua}" y="${midY}" font-family="${SANS_FONT}" font-size="16" font-weight="${row.isBrowser ? '500' : '600'}" fill="${row.isBrowser ? t.textSecondary : t.textPrimary}">${esc(truncate(row.ua, 18))}</text>`,
+        `<text x="${COL.ua}" y="${midY}" font-family="${SANS_FONT}" font-size="15.5" font-weight="${row.isBrowser ? '400' : '500'}" fill="${row.isBrowser ? t.inkSecondary : t.ink}">${esc(truncate(row.ua, 18))}</text>`,
       );
 
+      // robots declaration (clean plain text, no pill)
       const robotsVerdict = row.robotsDetail.verdict;
-      if (robotsVerdict === 'n/a') {
-        parts.push(
-          `<text x="${COL.robots}" y="${midY}" font-family="${MONO_FONT}" font-size="15" fill="${t.textMuted}">—</text>`,
-        );
-      } else {
-        const pillBg =
-          robotsVerdict === 'Allow'
-            ? t.allowBg
-            : robotsVerdict === 'Disallow'
-              ? t.disallowBg
-              : t.unmentionedBg;
-        const pillFg =
-          robotsVerdict === 'Allow'
-            ? t.allowText
-            : robotsVerdict === 'Disallow'
-              ? t.disallowText
-              : t.unmentionedText;
-        const pillW = Math.max(76, Math.min(148, row.robots.length * 10 + 26));
-        parts.push(
-          `<rect x="${COL.robots}" y="${rowTop + 13}" width="${pillW}" height="28" rx="6" fill="${pillBg}" />`,
-        );
-        parts.push(
-          `<text x="${COL.robots + pillW / 2}" y="${rowTop + 32}" text-anchor="middle" font-family="${SANS_FONT}" font-size="13.5" font-weight="600" fill="${pillFg}">${esc(row.robots)}</text>`,
-        );
-      }
-
-      let statusColor = t.statusOk;
-      if (row.statusCode === null) {
-        statusColor = t.statusWarn;
-      } else if (row.statusCode >= 400) {
-        statusColor = t.statusBad;
-      } else if (row.statusCode >= 300) {
-        statusColor = t.statusWarn;
-      }
+      const robotsColor =
+        robotsVerdict === 'Allow'
+          ? t.allow
+          : robotsVerdict === 'Disallow'
+            ? t.disallow
+            : t.inkMuted;
       parts.push(
-        `<text x="${COL.status}" y="${midY}" text-anchor="end" font-family="${MONO_FONT}" font-size="15.5" font-weight="600" fill="${statusColor}">${esc(row.statusLabel)}</text>`,
+        `<text x="${COL.robots}" y="${midY}" font-family="${MONO_FONT}" font-size="14.5" font-weight="${robotsVerdict === 'Allow' || robotsVerdict === 'Disallow' ? '500' : '400'}" fill="${robotsColor}">${esc(row.robots)}</text>`,
       );
 
+      // HTTP status
+      let statusColor = t.ink;
+      if (row.statusCode === null) {
+        statusColor = t.signalWarn;
+      } else if (row.statusCode >= 400) {
+        statusColor = t.signal;
+      } else if (row.statusCode >= 300) {
+        statusColor = t.signalWarn;
+      }
+      parts.push(
+        `<text x="${COL.status}" y="${midY}" text-anchor="end" font-family="${MONO_FONT}" font-size="15" font-weight="${row.statusCode !== null && row.statusCode >= 400 ? '600' : '400'}" fill="${statusColor}">${esc(row.statusLabel)}</text>`,
+      );
+
+      // Bytes
       const bytesStr = row.statusCode === null ? '—' : formatBytes(row.bytes);
       parts.push(
-        `<text x="${COL.bytes}" y="${midY}" text-anchor="end" font-family="${MONO_FONT}" font-size="15" fill="${t.textSecondary}">${esc(bytesStr)}</text>`,
+        `<text x="${COL.bytes}" y="${midY}" text-anchor="end" font-family="${MONO_FONT}" font-size="14.5" fill="${t.inkSecondary}">${esc(bytesStr)}</text>`,
       );
 
+      // Readable chars
       const readableStr = row.readable === null ? '—' : formatCount(row.readable);
       const isThinOk =
         row.statusCode === 200 && row.readable !== null && row.readable < 200;
-      const readableColor = isThinOk ? t.statusWarn : t.textPrimary;
+      const readableColor = isThinOk
+        ? row.contradiction
+          ? t.signal
+          : t.signalWarn
+        : t.ink;
       parts.push(
-        `<text x="${COL.readable}" y="${midY}" text-anchor="end" font-family="${MONO_FONT}" font-size="15.5" font-weight="${isThinOk ? '700' : '500'}" fill="${readableColor}">${esc(readableStr)}</text>`,
+        `<text x="${COL.readable}" y="${midY}" text-anchor="end" font-family="${MONO_FONT}" font-size="15" font-weight="${isThinOk ? '600' : '400'}" fill="${readableColor}">${esc(readableStr)}</text>`,
       );
 
+      // Note (flush-right sharp typographic label, no pill)
       if (row.note) {
-        let noteBg = t.pillMutedBg;
-        let noteFg = t.pillMutedText;
-        if (row.note === 'shell') {
-          noteBg = t.pillShellBg;
-          noteFg = t.pillShellText;
-        } else if (row.note === 'blocked' || row.note === 'rate-limited') {
-          noteBg = t.pillBlockedBg;
-          noteFg = t.pillBlockedText;
-        }
-        const label = truncate(row.note, 14);
-        const badgeW = Math.max(64, Math.min(124, label.length * 8.5 + 22));
+        const noteColor = row.contradiction
+          ? t.signal
+          : row.note === 'shell'
+            ? t.signalWarn
+            : t.inkSecondary;
         parts.push(
-          `<rect x="${COL.note}" y="${rowTop + 14}" width="${badgeW}" height="26" rx="6" fill="${noteBg}" />`,
+          `<text x="${COL.note}" y="${midY}" text-anchor="end" font-family="${MONO_FONT}" font-size="14" font-weight="${row.contradiction ? '600' : '500'}" fill="${noteColor}">${esc(truncate(row.note, 14))}</text>`,
         );
+      } else {
         parts.push(
-          `<text x="${COL.note + badgeW / 2}" y="${rowTop + 32}" text-anchor="middle" font-family="${MONO_FONT}" font-size="12.5" font-weight="600" fill="${noteFg}">${esc(label)}</text>`,
+          `<text x="${COL.note}" y="${midY}" text-anchor="end" font-family="${MONO_FONT}" font-size="14" fill="${t.inkFaint}">—</text>`,
         );
       }
 
       y += ROW_H;
       parts.push(
-        `<line x1="${INNER_X}" y1="${y}" x2="${INNER_X + INNER_W}" y2="${y}" stroke="${t.divider}" stroke-width="1" />`,
+        `<line x1="${MX}" y1="${y}" x2="${W - MX}" y2="${y}" stroke="${t.rule}" stroke-width="1" />`,
       );
     }
   }
 
-  const verdictBoxX = INNER_X + 24;
-  const verdictBoxY = y + 16;
-  const verdictBoxW = INNER_W - 48;
-
+  // Bottom strong rule closing the table
   parts.push(
-    `<rect x="${verdictBoxX}" y="${verdictBoxY}" width="${verdictBoxW}" height="${VERDICT_BOX_H}" rx="10" fill="${t.verdictBg}" stroke="${t.divider}" stroke-width="1" />`,
+    `<line x1="${MX}" y1="${y}" x2="${W - MX}" y2="${y}" stroke="${t.ruleStrong}" stroke-width="1.5" />`,
   );
 
+  // Verdict line (direct, clean, zero nested box)
+  const verdictY = y + 32;
   const prefixText = `${author}:`;
-  const prefixX = verdictBoxX + 18;
-  const prefixWidth = Math.max(42, prefixText.length * 10.5 + 8);
-  const firstLineY = verdictLines.length > 1 ? verdictBoxY + 34 : verdictBoxY + 39;
+  const prefixW = Math.max(36, prefixText.length * 8.5 + 10);
 
   parts.push(
-    `<text x="${prefixX}" y="${firstLineY}" font-family="${MONO_FONT}" font-size="16" font-weight="700" fill="${t.verdictLabel}">${esc(prefixText)}</text>`,
+    `<text x="${MX}" y="${verdictY}" font-family="${MONO_FONT}" font-size="15" font-weight="600" fill="${t.inkSecondary}">${esc(prefixText)}</text>`,
   );
 
   if (verdictLines.length > 0) {
     verdictLines.forEach((line, idx) => {
-      const ly = firstLineY + idx * 28;
       parts.push(
-        `<text x="${prefixX + prefixWidth}" y="${ly}" font-family="${SANS_FONT}" font-size="16" font-weight="500" fill="${t.textPrimary}">${esc(line)}</text>`,
+        `<text x="${MX + prefixW}" y="${verdictY + idx * 26}" font-family="${SANS_FONT}" font-size="15" font-weight="400" fill="${t.ink}">${esc(line)}</text>`,
       );
     });
   } else {
     parts.push(
-      `<line x1="${prefixX + prefixWidth}" y1="${firstLineY + 4}" x2="${verdictBoxX + verdictBoxW - 22}" y2="${firstLineY + 4}" stroke="${t.verdictLine}" stroke-width="1.5" stroke-dasharray="4 4" />`,
+      `<line x1="${MX + prefixW}" y1="${verdictY + 3}" x2="${W - MX}" y2="${verdictY + 3}" stroke="${t.ruleStrong}" stroke-width="1" stroke-dasharray="3 4" />`,
     );
   }
 
-  const footnoteY = verdictBoxY + VERDICT_BOX_H + 26;
+  // Quiet bottom metadata line
+  const footnoteY = y + VERDICT_H + 34;
   parts.push(
-    `<text x="${INNER_X + 32}" y="${footnoteY}" font-family="${SANS_FONT}" font-size="12" fill="${t.textMuted}">模拟 UA ≠ 真实爬虫 · 仅代表用该 UA 请求时的原始 HTML 响应 · 不含 JS 渲染</text>`,
+    `<text x="${MX}" y="${footnoteY}" font-family="${MONO_FONT}" font-size="11.5" fill="${t.inkFaint}">Simulated UA ≠ real crawler · raw HTML response only · no JS execution</text>`,
   );
   parts.push(
-    `<text x="${INNER_X + INNER_W - 32}" y="${footnoteY}" text-anchor="end" font-family="${MONO_FONT}" font-size="12" fill="${t.textMuted}">npx crawlclaim</text>`,
+    `<text x="${W - MX}" y="${footnoteY}" text-anchor="end" font-family="${MONO_FONT}" font-size="11.5" fill="${t.inkFaint}">npx crawlclaim</text>`,
   );
 
   parts.push('</svg>');

@@ -181,7 +181,7 @@ export function evaluateRobots(
 
   if (!robotsData || !robotsData.available || !robotsData.parsed) {
     return {
-      display: '未提及',
+      display: 'unlisted',
       verdict: 'unmentioned',
       matchedAgent: null,
       matchedRule: null,
@@ -253,7 +253,7 @@ export function evaluateRobots(
   }
 
   return {
-    display: '未提及',
+    display: 'unlisted',
     verdict: 'unmentioned',
     matchedAgent: null,
     matchedRule: null,

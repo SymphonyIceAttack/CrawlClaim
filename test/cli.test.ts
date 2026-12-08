@@ -79,8 +79,10 @@ describe('SVG card generation', () => {
     };
 
     const svg = buildCardSvg(report, { verdict: 'Allow & <shell>' });
-    expect(svg).toContain('CrawlClaim · example.com');
+    expect(svg).toContain('CrawlClaim');
+    expect(svg).toContain('example.com');
     expect(svg).toContain('Allow &amp; &lt;shell&gt;');
     expect(svg).toContain('ice:');
+    expect(svg).not.toMatch(/[\u4e00-\u9fff]/);
   });
 });

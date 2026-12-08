@@ -72,7 +72,7 @@ crawlclaim example.com
 - **`robots`**：从该 host 的 `/robots.txt` 按 RFC 9309 最具体规则解析出的声明：
   - `Allow` / `Disallow`：明确匹配到该 UA 规则组
   - `Allow (*)` / `Disallow (*)`：未单独提及该 UA，继承自 `User-agent: *`
-  - `未提及`：无 `robots.txt`（或 404/HTML 回退页），或未提及该 UA 且无 `*` 规则
+  - `unlisted`：无 `robots.txt`（或 404/HTML 回退页），或未提及该 UA 且无 `*` 规则
   - `—`：`Browser` 基线不适用 `robots.txt`
 - **`status`**：HTTP 状态码，超时标 `TIMEOUT`，过多跳转标 `REDIRECT_LIMIT`，连接失败标 `ERR`
 - **`bytes`**：响应体字节大小
@@ -109,7 +109,7 @@ Options:
 
 ```markdown
 ### CrawlClaim · vovv.ai
-> robots.txt: `200` · paths: `/` · 模拟 UA ≠ 真实爬虫（以下为用该 UA 请求时的原始 HTML 结果）
+> robots.txt: `200` · paths: `/` · Simulated UA ≠ real crawler (raw HTML response per UA)
 
 | UA | robots | status | bytes | readable | note |
 | :--- | :--- | ---: | ---: | ---: | :--- |
@@ -119,10 +119,14 @@ Options:
 | ClaudeBot | Allow | 200 | 10.7 KB | 7 | `shell` |
 | Bytespider | Allow | 200 | 10.7 KB | 7 | `shell` |
 
-ice: robots 写 Allow，但用这 5 个 UA 请求原始 HTML 全是空壳
+ice: robots.txt declares Allow for all 4 bots, but raw HTML returns a 7-char shell across all 5 UAs.
 ```
 
-同时生成 `crawlclaim-vovv.ai.png`（2x 高清暗色对照卡）。
+同时生成 `crawlclaim-vovv.ai.png`（默认英文、极简排版 2x 高清对照卡，支持 `--theme dark|light`）：
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SymphonyIceAttack/CrawlClaim/main/assets/example-vovv.ai.png" alt="CrawlClaim vovv.ai 对照卡示例" width="760" />
+</p>
 
 ## 刻意不做（v0）
 

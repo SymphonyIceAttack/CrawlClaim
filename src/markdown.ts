@@ -11,7 +11,7 @@ export function formatMarkdownReport(
 
   lines.push(`### CrawlClaim · ${report.domain}`);
   lines.push(
-    `> robots.txt: \`${report.robotsTxt.status}\` · paths: ${report.paths.map((p) => `\`${p}\``).join(', ')} · 模拟 UA ≠ 真实爬虫（以下为用该 UA 请求时的原始 HTML 结果）`,
+    `> robots.txt: \`${report.robotsTxt.status}\` · paths: ${report.paths.map((p) => `\`${p}\``).join(', ')} · Simulated UA ≠ real crawler (raw HTML response per UA)`,
   );
   lines.push('');
 

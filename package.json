@@ -1,6 +1,6 @@
 {
   "name": "crawlclaim",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Compare what a site's robots.txt declares for AI crawlers against what it actually returns when requested with those User-Agents.",
   "type": "module",
   "bin": {
